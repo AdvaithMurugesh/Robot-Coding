@@ -88,7 +88,7 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
             previousXState = currentXState;
 
             if (ShootingRunning) {
-                ShootingMotorPower = 1.0;
+                ShootingMotorPower = 0.5025;
             } else {
                 ShootingMotorPower = 0.0;
             }
@@ -135,5 +135,4 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
         }
     }
 }
-
 
