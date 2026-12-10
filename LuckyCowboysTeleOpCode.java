@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.CRServo; 
 
-@TeleOp(name = "TestNumber37033", group = "Linear OpMode")
-public class TestNumber37033 extends LinearOpMode {
+@TeleOp(name = "LuckyCowboysTeleOpCode", group = "Linear OpMode")
+public class LuckyCowboysTeleOpCode extends LinearOpMode {
 
     private DcMotor LeftMotor;
     private DcMotor RightMotor;
