@@ -20,6 +20,9 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
     private boolean IntakeRunning = false;
     private boolean previousTriangleState = false;
 
+    private boolean IntakeReverseRunning = false;
+    private boolean previousSquareState = false;
+
     private boolean ShootingRunning = false;
     private boolean previousXState = false;
 
@@ -68,14 +71,27 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
             }
 
             boolean currentTriangleState = gamepad1.triangle;
-
             if (currentTriangleState && !previousTriangleState) {
                 IntakeRunning = !IntakeRunning;
+                if (IntakeRunning) {
+                    IntakeReverseRunning = false;
+                }
             }
             previousTriangleState = currentTriangleState;
 
+            boolean currentSquareState = gamepad1.square;
+            if (currentSquareState && !previousSquareState) {
+                IntakeReverseRunning = !IntakeReverseRunning;
+                if (IntakeReverseRunning) {
+                    IntakeRunning = false;
+                }
+            }
+            previousSquareState = currentSquareState;
+
             if (IntakeRunning) {
                 IntakeMotorPower = 1.0;
+            } else if (IntakeReverseRunning) {
+                IntakeMotorPower = -1.0;
             } else {
                 IntakeMotorPower = 0.0;
             }
@@ -88,7 +104,7 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
             previousXState = currentXState;
 
             if (ShootingRunning) {
-                ShootingMotorPower = 0.5025;
+                ShootingMotorPower = 0.507;
             } else {
                 ShootingMotorPower = 0.0;
             }
@@ -127,7 +143,8 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
 
             telemetry.addData("Left Motor Power", LeftMotorPower);
             telemetry.addData("Right Motor Power", RightMotorPower);
-            telemetry.addData("Intake Running", IntakeRunning);
+            telemetry.addData("Intake Forward", IntakeRunning);
+            telemetry.addData("Intake Reverse", IntakeReverseRunning);
             telemetry.addData("Shooting Running", ShootingRunning);
             telemetry.addData("Servos Running", ServosRunning); 
             telemetry.addData("Ball Servo Power", BallServoPower); 
@@ -135,4 +152,3 @@ public class LuckyCowboysTeleOpCode extends LinearOpMode {
         }
     }
 }
-
