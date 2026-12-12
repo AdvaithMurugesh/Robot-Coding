@@ -48,37 +48,35 @@ public class LuckyCowboysAutonomousCode extends LinearOpMode {
         runtime.reset();
 
         if (opModeIsActive()) {
-            ShootingMotor.setPower(0.525);
+     
+            ShootingMotor.setPower(0.5285);
+            IntakeMotor.setPower(1.0);
+
             while (opModeIsActive() && runtime.seconds() < 5.0) {
-                telemetry.addData("Phase", "Shooter Spin-Up Only");
                 telemetry.addData("Time", "%.1f s", runtime.seconds());
                 telemetry.update();
             }
 
-            IntakeMotor.setPower(1.0);
+           
             BallServo.setPower(-1.0);
 
             while (opModeIsActive() && runtime.seconds() < 25.0) {
-                telemetry.addData("Phase", "Shooting & Intaking");
                 telemetry.addData("Time", "%.1f s", runtime.seconds());
                 telemetry.update();
             }
 
+        
             ShootingMotor.setPower(0);
             IntakeMotor.setPower(0);
             BallServo.setPower(0);
 
             if (opModeIsActive()) {
-                telemetry.addData("Phase", "Driving Backward");
-                telemetry.update();
-                LeftMotor.setPower(-0.5);
+                LeftMotor.setPower(-0.45);
                 RightMotor.setPower(0.45);
                 sleep(400);
             }
 
             if (opModeIsActive()) {
-                telemetry.addData("Phase", "Driving Forward");
-                telemetry.update();
                 LeftMotor.setPower(0.45);
                 RightMotor.setPower(-0.45);
                 sleep(400);
